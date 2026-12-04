@@ -12,19 +12,17 @@ import Testing
 struct DossierListViewModelTests {
     private let repository: SwiftDataDossierRepository
     private let documents: SwiftDataDocumentRepository
-    private let session: SessionManager
     private let rental: DossierTemplate
 
     init() throws {
         let container = try makeInMemoryContainer()
         repository = SwiftDataDossierRepository(container: container)
         documents = SwiftDataDocumentRepository(container: container)
-        session = makeSessionManager()
         rental = try #require(DossierTemplates.template(id: .rental, localization: "pt-BR"))
     }
 
     private func makeViewModel() -> DossierListViewModel {
-        DossierListViewModel(repository: repository, session: session) {
+        DossierListViewModel(repository: repository) {
             DossierTemplates.all(localization: "pt-BR")
         }
     }
@@ -86,12 +84,22 @@ struct DossierListViewModelTests {
         #expect(viewModel.sentRows.isEmpty)
     }
 
-    @Test func coverNameComesFromTheAppleAccount() {
-        #expect(makeViewModel().defaultCoverName.isEmpty)
+    @Test func coverNameStartsEmpty() {
+        let viewModel = makeViewModel()
 
-        session.signIn(with: appleCredential(name: "Ana Souza"))
+        viewModel.load()
 
-        #expect(makeViewModel().defaultCoverName == "Ana Souza")
+        #expect(viewModel.defaultCoverName.isEmpty)
+    }
+
+    @Test func coverNameComesFromTheNewestPacketWithOne() throws {
+        try repository.create(from: rental, name: "Old", coverName: "Ana Souza")
+        try repository.create(from: rental, name: "No cover", coverName: "")
+        let viewModel = makeViewModel()
+
+        viewModel.load()
+
+        #expect(viewModel.defaultCoverName == "Ana Souza")
     }
 
 }

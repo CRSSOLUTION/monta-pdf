@@ -16,16 +16,13 @@ final class DossierListViewModel {
     var errorMessage: String?
 
     private let repository: DossierRepository
-    private let session: SessionManager
     private let templates: () -> [DossierTemplate]
 
     init(
         repository: DossierRepository,
-        session: SessionManager,
         templates: @escaping () -> [DossierTemplate] = { DossierTemplates.all() }
     ) {
         self.repository = repository
-        self.session = session
         self.templates = templates
     }
 
@@ -41,12 +38,18 @@ final class DossierListViewModel {
 
     var availableTemplates: [DossierTemplate] { templates() }
 
-    /// Prefilled "name on cover": the name shared with Sign in with Apple, if any.
-    var defaultCoverName: String { session.session?.name ?? "" }
+    /// Prefilled "name on cover": the name used on the newest packet that has one,
+    /// so the user types it only once.
+    private(set) var defaultCoverName = ""
 
     func load() {
         do {
-            rows = try repository.fetchAll().map { DossierRow(dossier: $0) }
+            let dossiers = try repository.fetchAll()
+            rows = dossiers.map { DossierRow(dossier: $0) }
+            defaultCoverName = dossiers
+                .sorted { $0.createdAt > $1.createdAt }
+                .first { !$0.coverName.trimmingCharacters(in: .whitespaces).isEmpty }?
+                .coverName ?? ""
         } catch {
             errorMessage = String(localized: "Couldn't load your packets.")
         }

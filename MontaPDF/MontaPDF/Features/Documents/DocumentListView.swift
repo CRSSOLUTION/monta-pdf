@@ -11,7 +11,7 @@ struct DocumentListView: View {
     let importer: ImportViewModel
     let makeViewer: (UUID) -> DocumentViewerViewModel
     /// The account button lives on the Dossiers tab; `nil` hides it here.
-    let onShowAccount: (() -> Void)?
+    let onShowSettings: (() -> Void)?
     @State private var path: [UUID] = []
     @State private var isFileImporterPresented = false
     @State private var isPhotoPickerPresented = false
@@ -21,13 +21,13 @@ struct DocumentListView: View {
         scanner: ScannerViewModel,
         importer: ImportViewModel,
         makeViewer: @escaping (UUID) -> DocumentViewerViewModel,
-        onShowAccount: (() -> Void)? = nil
+        onShowSettings: (() -> Void)? = nil
     ) {
         _viewModel = Bindable(viewModel)
         _scanner = Bindable(scanner)
         self.importer = importer
         self.makeViewer = makeViewer
-        self.onShowAccount = onShowAccount
+        self.onShowSettings = onShowSettings
     }
 
     var body: some View {
@@ -48,12 +48,12 @@ struct DocumentListView: View {
                         }
                         .accessibilityIdentifier("importMenu")
                     }
-                    if let onShowAccount {
+                    if let onShowSettings {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button(action: onShowAccount) {
-                                Label("Account", systemImage: "person.crop.circle")
+                            Button(action: onShowSettings) {
+                                Label("Settings", systemImage: "gearshape")
                             }
-                            .accessibilityIdentifier("accountButton")
+                            .accessibilityIdentifier("settingsButton")
                         }
                     }
                 }
