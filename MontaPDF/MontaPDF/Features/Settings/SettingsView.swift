@@ -40,6 +40,9 @@ struct SettingsView: View {
                         Label("Support", systemImage: "envelope")
                     }
                     LabeledContent("Version", value: viewModel.appVersion)
+                    LabeledContent("Developer") {
+                        Text(verbatim: AppLinks.developerName)
+                    }
                 }
 
                 Section {

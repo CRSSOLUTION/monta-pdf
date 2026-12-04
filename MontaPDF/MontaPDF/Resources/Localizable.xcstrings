@@ -1161,6 +1161,22 @@
         }
       }
     },
+    "Developer" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desarrollador"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desenvolvedor"
+          }
+        }
+      }
+    },
     "Diplomas or certificates" : {
       "localizations" : {
         "es-419" : {
