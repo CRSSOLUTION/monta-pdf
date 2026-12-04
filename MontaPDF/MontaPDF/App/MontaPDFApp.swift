@@ -14,19 +14,10 @@ struct MontaPDFApp: App {
     init() {
         let options = LaunchOptions()
         _startup = State(initialValue: AppStartup {
-            let container = try AppContainer(
+            try AppContainer(
                 inMemory: options.usesInMemoryStore,
                 isUITesting: options.isUITesting
             )
-            if options.startsSignedIn {
-                container.sessionManager.signIn(with: AppleSignInCredential(
-                    userID: "ui-test",
-                    fullName: "UI Test",
-                    email: "ui-test@example.com",
-                    authorizationCode: nil
-                ))
-            }
-            return container
         })
     }
 

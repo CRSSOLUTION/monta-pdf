@@ -90,12 +90,6 @@ final class FakeExporter: DocumentExporting {
     }
 }
 
-struct FakeCredentialChecker: AppleCredentialChecking {
-    var authorized = true
-
-    func isAuthorized(userID: String) async -> Bool { authorized }
-}
-
 struct FakeCloudStatus: CloudStatusProviding {
     var isICloudAvailable = true
 }
@@ -134,39 +128,6 @@ final class FakeScanEnhancer: ScanEnhancing, @unchecked Sendable {
         lock.unlock()
         return image
     }
-}
-
-/// Records revocation calls, or fails when asked to.
-final class FakeTokenRevoker: AppleTokenRevoking {
-    var shouldFail = false
-    private(set) var revokedCodes: [String] = []
-
-    func revoke(authorizationCode: String) async throws {
-        if shouldFail { throw TestError() }
-        revokedCodes.append(authorizationCode)
-    }
-}
-
-@MainActor
-func makeSessionManager(
-    store: SessionStore? = nil,
-    authorized: Bool = true,
-    iCloud: Bool = true
-) -> SessionManager {
-    SessionManager(
-        store: store ?? InMemorySessionStore(),
-        credentialChecker: FakeCredentialChecker(authorized: authorized),
-        cloudStatus: FakeCloudStatus(isICloudAvailable: iCloud)
-    )
-}
-
-func appleCredential(
-    userID: String = "abc",
-    name: String? = nil,
-    email: String? = nil,
-    code: String? = "code-123"
-) -> AppleSignInCredential {
-    AppleSignInCredential(userID: userID, fullName: name, email: email, authorizationCode: code)
 }
 
 /// A small valid PNG page, as the scanner and the importer hand pages over.

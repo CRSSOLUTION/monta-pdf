@@ -489,6 +489,22 @@
         }
       }
     },
+    "All your packets and documents will be deleted from this iPhone and from iCloud. This can't be undone. Type %@ to confirm." : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos tus expedientes y documentos se eliminarán de este iPhone y de iCloud. Esto no se puede deshacer. Escribe %@ para confirmar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os seus dossiês e documentos serão apagados deste iPhone e do iCloud. Isso não pode ser desfeito. Digite %@ para confirmar."
+          }
+        }
+      }
+    },
     "Allow camera access in Settings to scan your documents." : {
       "localizations" : {
         "es-419" : {
@@ -841,6 +857,22 @@
         }
       }
     },
+    "Couldn't delete your data. Please try again." : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron eliminar tus datos. Inténtalo de nuevo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível apagar seus dados. Tente novamente."
+          }
+        }
+      }
+    },
     "Couldn't import the file" : {
       "localizations" : {
         "es-419" : {
@@ -1033,6 +1065,38 @@
         }
       }
     },
+    "Delete All Data" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar todos los datos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar todos os dados"
+          }
+        }
+      }
+    },
+    "Delete all data?" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar todos los datos?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar todos os dados?"
+          }
+        }
+      }
+    },
     "Delete your account?" : {
       "localizations" : {
         "es-419" : {
@@ -1061,6 +1125,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Excluir “%@”?"
+          }
+        }
+      }
+    },
+    "Deletes every packet and document from this iPhone and from your iCloud." : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina todos los expedientes y documentos de este iPhone y de tu iCloud."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apaga todos os dossiês e documentos deste iPhone e do seu iCloud."
           }
         }
       }
@@ -2693,6 +2773,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviado em %@"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuración"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
           }
         }
       }

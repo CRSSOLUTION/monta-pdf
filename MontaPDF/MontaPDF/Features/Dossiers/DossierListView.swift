@@ -11,7 +11,7 @@ struct DossierListView: View {
     let makeDetail: (UUID) -> DossierDetailViewModel
     let makeViewer: (UUID) -> DocumentViewerViewModel
     let makeAssemble: (UUID) -> AssembleDossierViewModel
-    let onShowAccount: () -> Void
+    let onShowSettings: () -> Void
     @State private var path = NavigationPath()
     /// Opened once the "new dossier" sheet has closed.
     @State private var createdID: UUID?
@@ -21,13 +21,13 @@ struct DossierListView: View {
         makeDetail: @escaping (UUID) -> DossierDetailViewModel,
         makeViewer: @escaping (UUID) -> DocumentViewerViewModel,
         makeAssemble: @escaping (UUID) -> AssembleDossierViewModel,
-        onShowAccount: @escaping () -> Void = {}
+        onShowSettings: @escaping () -> Void = {}
     ) {
         _viewModel = Bindable(viewModel)
         self.makeDetail = makeDetail
         self.makeViewer = makeViewer
         self.makeAssemble = makeAssemble
-        self.onShowAccount = onShowAccount
+        self.onShowSettings = onShowSettings
     }
 
     var body: some View {
@@ -36,10 +36,10 @@ struct DossierListView: View {
                 .navigationTitle("Packets")
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button(action: onShowAccount) {
-                            Label("Account", systemImage: "person.crop.circle")
+                        Button(action: onShowSettings) {
+                            Label("Settings", systemImage: "gearshape")
                         }
-                        .accessibilityIdentifier("accountButton")
+                        .accessibilityIdentifier("settingsButton")
                     }
                 }
                 .safeAreaInset(edge: .bottom) {

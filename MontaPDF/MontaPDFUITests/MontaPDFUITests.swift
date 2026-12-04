@@ -17,12 +17,9 @@ final class MontaPDFUITests: XCTestCase {
     // MARK: - Helpers
 
     @MainActor
-    private func launch(signedIn: Bool) -> XCUIApplication {
+    private func launch() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        if signedIn {
-            app.launchArguments.append("-ui-testing-signed-in")
-        }
         app.launch()
         return app
     }
@@ -57,17 +54,8 @@ final class MontaPDFUITests: XCTestCase {
     // MARK: - Tests
 
     @MainActor
-    func testSignedOutShowsLogin() {
-        let app = launch(signedIn: false)
-
-        XCTAssertTrue(app.staticTexts["Scan, convert and keep your documents as PDFs."].waitForExistence(timeout: 30))
-        XCTAssertFalse(app.buttons["emptyStateScanButton"].exists)
-        XCTAssertFalse(app.buttons["newDossierButton"].exists)
-    }
-
-    @MainActor
     func testOpensOnThePacketsTabExplainingTheIdea() {
-        let app = launch(signedIn: true)
+        let app = launch()
 
         XCTAssertTrue(app.staticTexts["Gather everything they asked for in one PDF"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.buttons["newDossierButton"].exists)
@@ -91,7 +79,7 @@ final class MontaPDFUITests: XCTestCase {
 
     @MainActor
     func testScanningFillsAnItemAndMarkingTheRestAsNotApplicableCompletesThePacket() {
-        let app = launch(signedIn: true)
+        let app = launch()
         createRentalPacket(in: app, named: "Flower Street")
 
         app.buttons.matching(identifier: "addDocumentButton").firstMatch.tap()
@@ -144,7 +132,7 @@ final class MontaPDFUITests: XCTestCase {
 
     @MainActor
     func testCreatingAPacketOpensItsChecklist() {
-        let app = launch(signedIn: true)
+        let app = launch()
         let newPacket = app.buttons["newDossierButton"]
         XCTAssertTrue(newPacket.waitForExistence(timeout: 30))
         newPacket.tap()
@@ -172,7 +160,7 @@ final class MontaPDFUITests: XCTestCase {
 
     @MainActor
     func testScanCreatesADocumentWithAllPages() {
-        let app = launch(signedIn: true)
+        let app = launch()
 
         scanOneDocument(in: app)
 
@@ -182,7 +170,7 @@ final class MontaPDFUITests: XCTestCase {
 
     @MainActor
     func testOpeningADocumentShowsThePDF() {
-        let app = launch(signedIn: true)
+        let app = launch()
         scanOneDocument(in: app)
 
         documentRow(in: app).tap()
@@ -193,7 +181,7 @@ final class MontaPDFUITests: XCTestCase {
 
     @MainActor
     func testRenameKeepsTheNewName() {
-        let app = launch(signedIn: true)
+        let app = launch()
         scanOneDocument(in: app)
 
         documentRow(in: app).swipeLeft()
@@ -213,7 +201,7 @@ final class MontaPDFUITests: XCTestCase {
 
     @MainActor
     func testDeleteAsksFirstAndEmptiesTheList() {
-        let app = launch(signedIn: true)
+        let app = launch()
         scanOneDocument(in: app)
 
         documentRow(in: app).swipeLeft()
@@ -228,15 +216,15 @@ final class MontaPDFUITests: XCTestCase {
     }
 
     @MainActor
-    func testAccountScreenOffersDeleteAccount() {
-        let app = launch(signedIn: true)
+    func testSettingsOffersDeleteAllData() {
+        let app = launch()
 
-        let account = app.buttons["accountButton"]
-        XCTAssertTrue(account.waitForExistence(timeout: 30))
-        account.tap()
+        let settings = app.buttons["settingsButton"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 30))
+        settings.tap()
 
-        XCTAssertTrue(app.buttons["deleteAccountButton"].waitForExistence(timeout: 15))
-        app.buttons["accountDoneButton"].tap()
+        XCTAssertTrue(app.buttons["deleteAllDataButton"].waitForExistence(timeout: 15))
+        app.buttons["settingsDoneButton"].tap()
         XCTAssertTrue(app.buttons["newDossierButton"].waitForExistence(timeout: 15))
     }
 }

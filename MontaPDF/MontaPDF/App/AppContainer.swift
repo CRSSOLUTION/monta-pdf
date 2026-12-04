@@ -14,8 +14,7 @@ final class AppContainer {
     let modelContainer: ModelContainer
     let documentRepository: DocumentRepository
     let dossierRepository: DossierRepository
-    let sessionManager: SessionManager
-    /// UI tests run on the simulator or on a real iPhone: no camera scan, no Apple ID checks.
+    /// UI tests run on the simulator or on a real iPhone, where the camera can't be scanned.
     private let isUITesting: Bool
 
     /// Throws only when no store can be opened at all; the app then shows `StorageErrorView`.
@@ -24,17 +23,6 @@ final class AppContainer {
         modelContainer = try Self.makeModelContainer(inMemory: inMemory)
         documentRepository = SwiftDataDocumentRepository(container: modelContainer)
         dossierRepository = SwiftDataDossierRepository(container: modelContainer)
-        let sessionStore: SessionStore = inMemory
-            ? InMemorySessionStore()
-            : KeychainSessionStore(service: "com.crlsribeiro.MontaPDF.session")
-        sessionManager = SessionManager(
-            store: sessionStore,
-            // The fake UI test user is unknown to Apple; a real check would sign it out on a device.
-            credentialChecker: isUITesting
-                ? AlwaysAuthorizedCredentialChecker()
-                : SystemAppleCredentialChecker(),
-            cloudStatus: SystemCloudStatus()
-        )
     }
 
     /// Opens the iCloud-synced store. If CloudKit can't be set up (for example,
@@ -78,7 +66,7 @@ final class AppContainer {
     /// Each checklist gets its own scanner and importer, so a saved document fills its item.
     func makeDossiersFeature() -> DossiersFeature {
         DossiersFeature(
-            list: DossierListViewModel(repository: dossierRepository, session: sessionManager),
+            list: DossierListViewModel(repository: dossierRepository),
             makeDetail: { [unowned self] id in
                 DossierDetailViewModel(
                     dossierID: id,
@@ -142,21 +130,11 @@ final class AppContainer {
         )
     }
 
-    func makeAccountViewModel() -> AccountViewModel {
-        AccountViewModel(
-            session: sessionManager,
+    func makeSettingsViewModel() -> SettingsViewModel {
+        SettingsViewModel(
             repository: documentRepository,
             dossiers: dossierRepository,
-            tokenRevoker: WorkerAppleTokenRevoker()
+            cloudStatus: SystemCloudStatus()
         )
     }
-
-    func makeLoginViewModel() -> LoginViewModel {
-        LoginViewModel(session: sessionManager)
-    }
-}
-
-/// Used by UI tests: their fake user has no real Sign in with Apple credential.
-private struct AlwaysAuthorizedCredentialChecker: AppleCredentialChecking {
-    func isAuthorized(userID: String) async -> Bool { true }
 }
